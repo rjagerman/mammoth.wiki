@@ -10,5 +10,5 @@ During the setup of the spark system on the cluster you will typically give your
 
 A more indepth look seems to indicate that the `/tmp` directory might be the culprit. You can create an arbitrarily large file in the `/tmp` directory by running `fallocate -l 20G /tmp/testfile`. Check the amount of available memory before and after creating this file using the `free -lhm` command. You will notice that the created file is stored in RAM as cache. Since Spark will typically spill to disk in the `/tmp` folder, it might be causing the out of memory errors.
 
-## How to prevent these errors
+## How to solve this problem
 I have not yet found a proper way to deal with these problems. One solution is [to exclude the java executor from the OOM Killer](http://backdrift.org/oom-killer-how-to-create-oom-exclusions-in-linux), but then it might just kill another critical process. Another solution is to decrease the size of the JVM, but that is far from ideal.
