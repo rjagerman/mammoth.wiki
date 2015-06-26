@@ -1,5 +1,5 @@
-# ExecutorLost Failure: Heartbeat timeouts
-When running the Mammoth application, you might notice LostExecutor failures which are described in the logs as "WARN BlockManagerMasterActor: ... with no recent heart beats: 132228ms exceeds 120000ms"
+# Heartbeat timeouts
+When running the Mammoth application, you might notice LostExecutor failures which are described in the error log of the driver as "WARN BlockManagerMasterActor: ... with no recent heart beats: 132228ms exceeds 120000ms"
 
 ## Garbage collection
 The JVM use garbage collection to manage its memory. There are two types of garbage collection:
