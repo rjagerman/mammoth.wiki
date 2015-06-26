@@ -5,7 +5,7 @@ When running the Mammoth application, you might notice LostExecutor failures whi
 The JVM use garbage collection to manage its memory. There are two types of garbage collection:
 
 1. A short garbage collection (typically in a few milliseconds for small applications)
-2. A full "stop-the-world" garbage collection in the full heap (typically in less than a second for small applications)
+2. A full "stop-the-world" garbage collection (typically in less than a second for small applications)
 
 When your the JVM has much more memory and a lot of objects, the time it takes for garbage collection to run can be quite long. I have noticed full "stop-the-world" garbage collection routines of up to 4 minutes on some DCO nodes.
 
