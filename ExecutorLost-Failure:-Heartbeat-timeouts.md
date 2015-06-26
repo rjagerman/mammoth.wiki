@@ -10,7 +10,7 @@ The JVM use garbage collection to manage its memory. There are two types of garb
 When your the JVM has much more memory and a lot of objects, the time it takes for garbage collection to run can be quite long. I have noticed full "stop-the-world" garbage collection routines of up to 4 minutes on some DCO nodes.
 
 ## Spark heartbeats
-Spark periodically checks if workers are still active and running through heartbeat messages send from the workers. These messages also update the status you will see in the Spark UI. By default these heartbeats occur every 10 second and Spark allows for a 120 second timeout before it considers a worker as lost. When a full garbage collection routine hits one of your workers, it can take more than 120 second before it will send the next heartbeat. Although the worker is still active and running, the Spark driver will consider it as lost and restart the tasks.
+Spark periodically checks if workers are still active by receiving heartbeat messages send from the workers. These messages also update the status you will see in the Spark UI. By default these heartbeats occur every 10 second and Spark allows for a 120 second timeout before it considers a worker as lost. When a full garbage collection routine hits one of your workers, it can take more than 120 second before it will send the next heartbeat. Although the worker is still active and running, the Spark driver will consider it as lost and restart the tasks.
 
 ## How to solve this problem
 There are two ways to deal with this problem:
