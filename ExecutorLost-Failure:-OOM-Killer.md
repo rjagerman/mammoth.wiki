@@ -1,6 +1,6 @@
 # OOM Killer
 
-When running the Mammoth application on a cluster such as ETH's DCO, you might encounter mysterious failures due to an ExecutorLost failure. If the logs of the executor and the driver do not specify anything or indicate that the process was killed with exit code 137, you might have run into the OOM Killer.
+When running the Mammoth application on a cluster such as ETH's DCO, you might encounter mysterious failures with nothing more than an ExecutorLost error message. If the logs of the executor and the driver do not specify anything or indicate that the process was killed with exit code 137, you might have run into the OOM Killer.
 
 ## What is the OOM Killer?
 The OOM Killer is a part of the linux kernel that decides to kill processes when the system runs low on memory. Linux overcommits memory and allows any application to allocate more memory, even when the system's memory is completely full. When such an overcommital happens, the kernel picks the "least harmfull" process to kill (e.g. something that is not system-critical but is using a lot of memory). Typically this will be the JVM running the large spark executor as it is not a critical system process that is using a lot of memory.
