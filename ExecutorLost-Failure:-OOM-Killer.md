@@ -1,4 +1,4 @@
-# ExecutorLost Failure: OOM Killer
+# OOM Killer
 
 When running the Mammoth application on a cluster such as ETH's DCO, you might encounter mysterious failures due to an ExecutorLost failure. If the logs of the executor and the driver do not specify anything or indicate that the process was killed with exit code 137, you might have run into the OOM Killer.
 
