@@ -1,4 +1,4 @@
-# Mammoth Wiki
+# Wiki
 
 This wiki outlines some of the known issues of running the Mammoth application in a cluster environment.
 
