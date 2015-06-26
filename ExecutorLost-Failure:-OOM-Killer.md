@@ -5,6 +5,8 @@ When running the Mammoth application on a cluster such as ETH's DCO, you might e
 ## What is the OOM Killer?
 The OOM Killer is a part of the linux kernel that decides to kill processes when the system runs low on memory. Linux overcommits memory and allows any application to allocate more memory, even when the system's memory is completely full. When such an overcommital happens, the kernel picks the "least harmfull" process to kill (e.g. something that is not system-critical but is using a lot of memory). Typically this will be the JVM running the large spark executor as it is not a critical system process that is using a lot of memory.
 
+You can check if a process has been killed by the oom-killer by running `cat /var/log/messages* | grep "kill"`. This should show you the OOM-Killer's invocations. Look for when it kills a java process and compare the date/time to when you lost an executor.
+
 ## Why is the server running out of memory?
 During the setup of the spark system on the cluster you will typically give your executors a fixed amount of memory (e.g. 100GB). If something in your program tries to allocate more memory than the allocated 100GB, the JVM will gracefully throw an out-of-memory exception. Because the JVM will never allow itself to grow beyond the specified 100GB, it can not be the cause of the memory problems that trigger the OOM-Killer.
 
