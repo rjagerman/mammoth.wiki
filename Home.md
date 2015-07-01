@@ -1,8 +1,14 @@
 # Wiki
 
-This wiki outlines some of the known issues of running the Mammoth application in a cluster environment.
+This wiki describes the implementation details and some problems that can be encountered using the software on a cluster such as DCO.
+
+## Implementation details
+* Input/Output
+* Computing a dictionary
+* Distributed topic modeling
+* LDA implementation
+
+## Known problems
 
 * [ExecutorLost failure due to heartbeat timeouts](https://github.com/rjagerman/mammoth/wiki/ExecutorLost-Failure:-Heartbeat-timeouts)
 * [ExecutorLost failure due to linux's OOM-Killer](https://github.com/rjagerman/mammoth/wiki/ExecutorLost-Failure:-OOM-Killer)
-
-
