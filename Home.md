@@ -3,7 +3,7 @@
 This wiki describes the implementation details and some problems that can be encountered using the software on a cluster such as DCO.
 
 ## Implementation details
-* Input/Output
+* [Input/Output](Input-Output)
 * Computing a dictionary
 * Distributed topic modeling
 * LDA implementation
