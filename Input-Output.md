@@ -8,3 +8,7 @@ Mammoth uses SURFsara's warcutils to read WARC files and extract the HTML page c
 ![](images/pipeline.png)
 
 ## Storing a topic model to file
+
+A topic model is essentially just a matrix where each column represents a topic, meaning it gives the probabilities for each word in the dictionary. Hence, each column must add up to 1. Each row represents a word from the dictionary.
+
+Mammoth can read/write topic models from/to a file by using the `breeze.linalg.csvread` and `breeze.linalg.csvwrite` functions respectively. These write the matrix representing the topic model to a file in csv format.
