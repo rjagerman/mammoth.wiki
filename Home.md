@@ -5,7 +5,6 @@ This wiki describes the implementation details and some problems that can be enc
 ## Implementation details
 * [Input/Output](Input-Output)
 * [Computing a dictionary](Computing-a-dictionary)
-* [Distributed topic modeling](Distributed-topic-modeling)
 
 ## Known problems
 
